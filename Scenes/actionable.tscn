@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://b6gq0t47bq6rm"]
+
+[ext_resource type="Script" uid="uid://d3qgiw2gc28ug" path="res://Scripts/actionable.gd" id="1_prvd6"]
+[ext_resource type="Script" uid="uid://iwtok63h8hkb" path="res://Scripts/balloon.gd" id="2_g3wnf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_prvd6"]
+
+[node name="Actionable" type="Area2D"]
+priority = 1
+script = ExtResource("1_prvd6")
+dialogue_resource = ExtResource("2_g3wnf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_prvd6")

@@ -1,0 +1,41 @@
+[gd_scene load_steps=4 format=3 uid="uid://cu6qal2rauv7o"]
+
+[ext_resource type="Texture2D" uid="uid://dxihwrvxxh7yv" path="res://Sprout Lands - UI Pack - Basic pack/Sprite sheets/Dialouge UI/dialog box.png" id="1_0tpv1"]
+[ext_resource type="FontFile" uid="uid://nqh32ne83fk7" path="res://Fonts/dogicapixel.ttf" id="2_nm2tb"]
+[ext_resource type="Script" uid="uid://g32um0mltv5d" path="res://addons/dialogue_manager/dialogue_label.gd" id="4_jf8ex"]
+
+[node name="Textbox" type="MarginContainer"]
+offset_left = -128.0
+offset_top = 59.0
+offset_right = 160.0
+offset_bottom = 120.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+layout_mode = 2
+texture = ExtResource("1_0tpv1")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="Text" type="Label" parent="MarginContainer"]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_nm2tb")
+theme_override_font_sizes/font_size = 8
+text = "Hello"
+vertical_alignment = 1
+
+[node name="DialogueLabel" type="RichTextLabel" parent="MarginContainer"]
+layout_mode = 2
+script = ExtResource("4_jf8ex")
+skip_pause_at_abbreviations = PackedStringArray("Mr", "Mrs", "Ms", "Dr", "etc", "eg", "ex")
+metadata/_custom_type_script = "uid://g32um0mltv5d"
+
+[node name="Timer" type="Timer" parent="."]
